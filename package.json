@@ -1,0 +1,26 @@
+{
+  "name": "orbit-hop",
+  "version": "1.0.0",
+  "description": "Orbit Hop — One-tap arcade neon planet ring-leaper. Leap before your ring collapses!",
+  "license": "MIT",
+  "author": "Akay24",
+  "repository": { "type": "git", "url": "https://github.com/Akay24/orbit-hop.git" },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:portals": "npm run build && node scripts/build-portals.mjs all",
+    "build:playgama": "npm run build && node scripts/build-portals.mjs playgama",
+    "build:gamepix": "npm run build && node scripts/build-portals.mjs gamepix",
+    "build:gamemonetize": "npm run build && node scripts/build-portals.mjs gamemonetize",
+    "build:crazygames": "npm run build && node scripts/build-portals.mjs standalone",
+    "build:itch": "npm run build && node scripts/build-portals.mjs itch",
+    "build:y8": "npm run build && node scripts/build-portals.mjs y8",
+    "build:poki": "npm run build && node scripts/build-portals.mjs poki",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test"
+  },
+  "dependencies": { "phaser": "^3.88.2" },
+  "devDependencies": { "@playwright/test": "^1.49.0", "typescript": "^5.7.2", "vite": "^6.0.0" }
+}
