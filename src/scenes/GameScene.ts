@@ -41,6 +41,7 @@ export class GameScene extends Phaser.Scene {
   constructor() { super(SCENES.GAME); }
 
   public create(): void {
+    this.cameras.main.setBackgroundColor(PALETTE.bgDeep);
     addAmbientBackdrop(this, PALETTE.accent, 14);
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => { if (this.gameState === 'PLAYING') burstFX(this, p.x, p.y, PALETTE.accent, 12); });
     this.gameState = 'PLAYING';
@@ -238,10 +239,9 @@ export class GameScene extends Phaser.Scene {
 
   private render(): void {
     const g = this.gfx;
-    const { width, height } = this.scale;
+    const { height } = this.scale;
     g.clear();
-    g.fillStyle(PALETTE.bgDeep, 1);
-    g.fillRect(0, 0, width, height);
+    
 
     // Subtle parallax stars
     for (const s of this.stars) {

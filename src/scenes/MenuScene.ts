@@ -1,4 +1,4 @@
-import { addAmbientBackdrop, burstFX } from '../ui/GameFX';
+import { addAmbientBackdrop, burstFX, showInstructionsModal } from '../ui/GameFX';
 import Phaser from 'phaser';
 import { audioManager } from '../audio/AudioManager';
 import { GAME_CONSTANTS, PALETTE, SCENES } from '../config/constants';
@@ -13,6 +13,7 @@ export class MenuScene extends Phaser.Scene {
   constructor() { super(SCENES.MENU); }
 
   public create(): void {
+    this.cameras.main.setBackgroundColor(PALETTE.bgDeep);
     addAmbientBackdrop(this, PALETTE.accent, 22);
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => burstFX(this, p.x, p.y, PALETTE.accent, 10));
     const { width, height } = this.scale;
@@ -44,6 +45,18 @@ export class MenuScene extends Phaser.Scene {
       w: Math.min(180, bw), h: 40, label: audioManager.isMuted() ? 'SOUND: OFF' : 'SOUND: ON', primary: false,
       onClick: () => { audioManager.unlock(); audioManager.toggleMute(); this.scene.restart(); },
     });
+    createButton(this, width / 2, Math.min(height - 64, height * 0.77), {
+      w: Math.min(180, bw),
+      h: 40,
+      label: 'HOW TO PLAY',
+      primary: false,
+      onClick: () => {
+        audioManager.unlock();
+        audioManager.playClick();
+        showInstructionsModal(this, {"title":"ORBIT HOP","goal":"Launch outward from each spinning planet ring to land on the next ring before your current ring collapses.","desktop":"Click / Space / W / Up to leap · Esc/P to pause · M to mute","mobile":"Tap anywhere to leap · Top-right ❚❚ to pause","tip":"Use the subtle aim line extending from your orb to time the jump."});
+      },
+    });
+
 
     this.add.text(width / 2, height - 26, 'Tap / Click / Space to Leap', {
       fontFamily: GAME_CONSTANTS.FONT_FAMILY, fontSize: '12px', color: PALETTE.textMuted,
@@ -70,8 +83,7 @@ export class MenuScene extends Phaser.Scene {
     const g = this.bg;
     const { width, height } = this.scale;
     g.clear();
-    g.fillStyle(PALETTE.bgDeep, 1);
-    g.fillRect(0, 0, width, height);
+    
     // Decorative twin orbits
     const cx = width / 2;
     const cy = height * 0.34;
